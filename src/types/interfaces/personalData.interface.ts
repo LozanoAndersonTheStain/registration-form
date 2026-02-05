@@ -5,5 +5,6 @@ export interface PersonalData {
   gender: string
   documentType: string
   documentNumber: string
-  documentFile: File | null
+  documentFront: File | null
+  documentBack: File | null
 }
