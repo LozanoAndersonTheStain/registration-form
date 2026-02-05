@@ -1,4 +1,4 @@
 export interface ValidationResult {
-  isValid: boolean;
-  errors: Record<string, string>;
+  isValid: boolean
+  errors: Record<string, string>
 }
