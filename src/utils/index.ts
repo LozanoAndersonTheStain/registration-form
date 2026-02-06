@@ -63,3 +63,6 @@ export { formatFileSize } from './helpers/formatFileSize.helper.ts'
 
 // Max age
 export { getMaxDate } from './helpers/getMaxDate.helper.ts'
+
+// Format bytes
+export { formatBytes } from './helpers/formatBytes.helper.ts'
