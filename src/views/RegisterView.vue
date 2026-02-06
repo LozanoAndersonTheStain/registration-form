@@ -1,26 +1,28 @@
 <!-- filepath: src/views/RegisterView.vue -->
 <script setup lang="ts">
-import { ref } from 'vue';
-import FormStepper from '@/components/form/FormStepper.vue';
-import SuccessModal from '@/components/ui/SuccessModal.vue';
-import { useFormData } from '@/composables';
+import { ref } from 'vue'
+import FormStepper from '@/components/form/FormStepper.vue'
+import SuccessModal from '@/components/ui/SuccessModal.vue'
+import { useFormData, useFormStepper } from '@/composables'
 
-const { formData, resetForm } = useFormData();
-const showSuccessModal = ref(false);
+const { formData, resetForm } = useFormData()
+const { resetStepper } = useFormStepper()
+const showSuccessModal = ref(false)
 
 const handleSubmitSuccess = () => {
-  showSuccessModal.value = true;
-};
+  showSuccessModal.value = true
+}
 
 const handleCloseModal = () => {
-  showSuccessModal.value = false;
-};
+  showSuccessModal.value = false
+}
 
 const handleNewRegistration = () => {
-  showSuccessModal.value = false;
-  resetForm();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
+  showSuccessModal.value = false
+  resetForm()
+  resetStepper()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>
 
 <template>
