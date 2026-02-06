@@ -97,6 +97,9 @@ const handleSubmit = async () => {
     return
   }
 
+  // Marcar el paso 3 como completado antes de enviar
+  markStepAsValid(3, true)
+
   try {
     // Aquí iría la llamada a la API
     console.log('📤 Enviando formulario:', formData)
