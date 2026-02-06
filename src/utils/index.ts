@@ -46,3 +46,20 @@ export { validatePostalCode } from './validators/validatePostalCode.validator.ts
 
 // Required Field
 export { validateRequired } from './validators/validateRequired.validator.ts'
+
+/* Helpers */
+
+// Calculate age
+export { calculateAge } from './helpers/calculateAge.helper.ts'
+
+// File to base64
+export { fileToBase64 } from './helpers/fileToBase64.helper.ts'
+
+// Format date
+export { formatDate } from './helpers/formatDate.helper.ts'
+
+// Format file size
+export { formatFileSize } from './helpers/formatFileSize.helper.ts'
+
+// Max age
+export { getMaxDate } from './helpers/getMaxDate.helper.ts'
