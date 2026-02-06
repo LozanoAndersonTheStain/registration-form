@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import ValidationIcon from './ValidationIcon.vue'
 
 interface Props {
   modelValue: string
@@ -14,12 +15,15 @@ interface Props {
   pattern?: string
   max?: string
   inputmode?: 'text' | 'numeric' | 'tel' | 'email' | 'url'
+  isValid?: boolean
+  showValidation?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   type: 'text',
   required: false,
   disabled: false,
+  showValidation: false,
 })
 
 const emit = defineEmits<{
@@ -37,6 +41,8 @@ const inputClasses = computed(() => [
   'focus:outline-none focus:ring-2 focus:ring-offset-2',
   hasError.value
     ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+    : props.showValidation && props.isValid
+    ? 'border-green-500 focus:border-green-500 focus:ring-green-500/20'
     : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500/20',
   props.disabled
     ? 'bg-gray-100 cursor-not-allowed opacity-60'
@@ -80,18 +86,13 @@ const handleInput = (event: Event) => {
         @keypress="$emit('keypress', $event)"
       />
 
-      <!-- Error Icon -->
+      <!-- Validation Icon -->
       <div
-        v-if="hasError"
-        class="absolute right-3 top-1/2 -translate-y-1/2 text-red-500"
+        v-if="showValidation && modelValue"
+        class="absolute top-1/2 -translate-y-1/2"
+        :class="type === 'date' ? 'right-12' : 'right-3'"
       >
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fill-rule="evenodd"
-            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-            clip-rule="evenodd"
-          />
-        </svg>
+        <ValidationIcon :is-valid="isValid ?? false" :show="true" />
       </div>
     </div>
 
