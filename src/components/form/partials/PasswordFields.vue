@@ -9,7 +9,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-  
+
 const showPassword = ref(false)
 const showConfirmPassword = ref(false)
 
@@ -28,7 +28,7 @@ const PASSWORD_LEVELS: readonly PasswordStrength[] = [
   { level: 5, label: 'Muy fuerte', color: 'bg-green-600' },
 ] as const
 
-const passwordStrength = computed<PasswordStrength>(() => {
+const passwordStrength = computed(() => {
   const { password } = props
 
   if (!password) return PASSWORD_LEVELS[0]
@@ -70,16 +70,16 @@ const passwordRequirements = computed(() => [
           :class="[
             passwordError
               ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-              : password && passwordStrength.level >= 4
-              ? 'border-green-500 focus:border-green-500 focus:ring-green-500/20'
-              : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500/20 hover:border-gray-400',
+              : password && passwordStrength!.level >= 4
+                ? 'border-green-500 focus:border-green-500 focus:ring-green-500/20'
+                : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500/20 hover:border-gray-400',
           ]"
           @input="$emit('update:password', ($event.target as HTMLInputElement).value)"
         />
 
         <!-- Check Icon for valid password -->
         <div
-          v-if="password && passwordStrength.level >= 4"
+          v-if="password && passwordStrength!.level >= 4"
           class="absolute right-12 top-1/2 -translate-y-1/2 text-green-500"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -135,11 +135,14 @@ const passwordRequirements = computed(() => [
             v-for="i in 5"
             :key="i"
             class="h-1 flex-1 rounded-full transition-all duration-300"
-            :class="i <= passwordStrength.level ? passwordStrength.color : 'bg-gray-200'"
+            :class="i <= passwordStrength!.level ? passwordStrength!.color : 'bg-gray-200'"
           />
         </div>
-        <p class="text-xs font-medium" :class="`text-${passwordStrength.color.replace('bg-', '')}`">
-          {{ passwordStrength.label }}
+        <p
+          class="text-xs font-medium"
+          :class="`text-${passwordStrength!.color.replace('bg-', '')}`"
+        >
+          {{ passwordStrength!.label }}
         </p>
       </div>
 
