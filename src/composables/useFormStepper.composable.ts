@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import { FORM_STEPS } from '@/utils'
 
 const currentStep = ref(1)
+const completeSteps = ref<number[]>([])
 
 export const useFormStepper = () => {
   const totalSteps = FORM_STEPS.length
@@ -36,6 +37,18 @@ export const useFormStepper = () => {
 
   const resetStepper = () => {
     currentStep.value = 1
+    completeSteps.value = []
+  }
+
+  const markStepAsValid = (step: number, isValid: boolean) => {
+    if (isValid && !completeSteps.value.includes(step)) {
+      completeSteps.value.push(step)
+    } else if (!isValid) {
+      const index = completeSteps.value.indexOf(step)
+      if (index > -1) {
+        completeSteps.value.splice(index, 1)
+      }
+    }
   }
 
   return {
@@ -51,6 +64,8 @@ export const useFormStepper = () => {
     prevStep,
     goToStep,
     resetStepper,
+    completedSteps: completeSteps,
+    markStepAsValid,
     steps: FORM_STEPS
   };
 }
