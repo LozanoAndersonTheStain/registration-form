@@ -174,7 +174,7 @@ const isDocumentNumberValid = computed(() => {
       />
 
       <BaseInput
-        :model-value="modelValue.middleName"
+        :model-value="modelValue.middleName || ''"
         label="Segundo Nombre"
         placeholder="Ej: Carlos (opcional)"
         :error="errors.middleName"
