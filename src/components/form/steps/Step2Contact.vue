@@ -78,7 +78,7 @@ watch(countryPhoneCode, (newCode) => {
         label="Código de País"
         placeholder="+XX"
         :error="errors.countryCode"
-        :disabled="!formData.personal.country"
+        :disabled="true"
         required
         autocomplete="tel-country-code"
         @update:model-value="updateField('countryCode', $event)"
