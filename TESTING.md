@@ -7,6 +7,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 ### Paso 1: Información Personal
 
 #### TC-001: Validación de Nombre
+
 **Objetivo**: Verificar validación de nombre
 
 1. Dejar el campo vacío → ❌ "El nombre es requerido"
@@ -17,6 +18,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Solo acepta letras y espacios, 2-50 caracteres
 
 #### TC-002: Segundo Nombre (Opcional)
+
 **Objetivo**: Verificar comportamiento de campo opcional
 
 1. Dejar vacío → ✓ Check verde (campo opcional válido)
@@ -26,6 +28,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Validación solo si hay valor ingresado
 
 #### TC-003: Validación de Edad
+
 **Objetivo**: Verificar restricción de edad mínima
 
 1. Seleccionar fecha de hace 17 años → ❌ "Debes tener al menos 18 años"
@@ -35,6 +38,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Solo acepta mayores de 18 años
 
 #### TC-004: Dependencia País-Ciudad
+
 **Objetivo**: Verificar carga dinámica de ciudades
 
 1. No seleccionar país → Ciudad deshabilitada
@@ -46,9 +50,11 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Ciudades dependen del país seleccionado
 
 #### TC-005: Número de Documento por Tipo
+
 **Objetivo**: Verificar validación según tipo de documento
 
 **Cédula de Ciudadanía (CC)**:
+
 1. No seleccionar tipo → Número deshabilitado
 2. Seleccionar CC → Número habilitado
 3. Ingresar "123ABC" → No permite letras
@@ -56,11 +62,13 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 5. Ingresar "1234567890" → ✓ Check verde
 
 **Cédula de Extranjería (CE)**:
+
 1. Seleccionar CE
 2. Ingresar "ABC123XYZ456789012" → ❌ "Debe tener entre 7 y 15 caracteres"
 3. Ingresar "AB123456" → ✓ Check verde
 
 **Pasaporte (PP)**:
+
 1. Seleccionar PP
 2. Ingresar "AB" → ❌ "Debe tener entre 6 y 9 caracteres"
 3. Ingresar "AB123456" → ✓ Check verde
@@ -68,26 +76,31 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Validación específica por tipo
 
 #### TC-006: Upload de Documentos
+
 **Objetivo**: Verificar carga de archivos
 
 **Método 1: Click**
+
 1. Click en área de upload
 2. Seleccionar archivo PNG → ❌ "Solo se permiten JPG/JPEG"
 3. Seleccionar archivo JPG > 2MB → ❌ "Tamaño máximo 2MB"
 4. Seleccionar archivo JPG válido → ✓ Preview visible
 
 **Método 2: Drag & Drop**
+
 1. Arrastrar archivo sobre área → Borde azul
 2. Soltar archivo → Preview visible
 3. Verificar nombre con tooltip si es largo
 
 **Ambos documentos**
+
 1. Subir frente (1.5MB) y reverso (1.5MB) → ✓ Válido
 2. Subir frente (6MB) y reverso (5MB) → ❌ "Tamaño total excede 10MB"
 
 **Resultado Esperado**: Solo JPG/JPEG, 2MB cada uno, 10MB total
 
 #### TC-007: Navegación desde Paso 1
+
 **Objetivo**: Verificar prevención de navegación sin validar
 
 1. Dejar campos vacíos, click "Siguiente" → Mensajes de error
@@ -99,6 +112,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 ### Paso 2: Contacto y Seguridad
 
 #### TC-008: Validación de Email
+
 **Objetivo**: Verificar formato de email
 
 1. Ingresar "correo" → ❌ "El email no es válido"
@@ -109,6 +123,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Solo formato válido de email
 
 #### TC-009: Código de País
+
 **Objetivo**: Verificar auto-completado
 
 1. Verificar que aparece el código del país del Paso 1
@@ -118,6 +133,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Auto-completado y siempre deshabilitado
 
 #### TC-010: Validación de Teléfono Móvil
+
 **Objetivo**: Verificar validación de 10 dígitos
 
 1. Ingresar "123" → ❌ "Debe tener exactamente 10 dígitos"
@@ -128,6 +144,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Exactamente 10 dígitos numéricos
 
 #### TC-011: Teléfono Fijo (Opcional)
+
 **Objetivo**: Verificar comportamiento opcional
 
 1. Dejar vacío → ✓ Check verde (opcional)
@@ -137,6 +154,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 **Resultado Esperado**: Opcional pero validado si hay valor
 
 #### TC-012: Indicador de Fortaleza de Contraseña
+
 **Objetivo**: Verificar indicador visual
 
 1. Ingresar "abc" → 🔴 Muy débil (1/5)
@@ -146,6 +164,7 @@ Esta guía proporciona instrucciones para probar todas las funcionalidades del f
 5. Ingresar "Abcdefgh1!" → 🟢 Muy fuerte (5/5)
 
 Verificar que:
+
 - Barra de progreso se llena
 - Color cambia según nivel
 - Lista de requisitos muestra checks
@@ -153,6 +172,7 @@ Verificar que:
 **Resultado Esperado**: 5 niveles visuales distintos
 
 #### TC-013: Requisitos de Contraseña
+
 **Objetivo**: Verificar validación de requisitos
 
 1. Ingresar "short" → ❌ "Mínimo 8 caracteres"
@@ -165,6 +185,7 @@ Verificar que:
 **Resultado Esperado**: Todos los requisitos deben cumplirse
 
 #### TC-014: Toggle Mostrar/Ocultar Contraseña
+
 **Objetivo**: Verificar visibilidad de contraseña
 
 1. Ingresar contraseña → Aparece como "••••••••"
@@ -174,6 +195,7 @@ Verificar que:
 **Resultado Esperado**: Toggle funciona correctamente
 
 #### TC-015: Confirmación de Contraseña
+
 **Objetivo**: Verificar coincidencia
 
 1. Contraseña: "ValidPass1!", Confirmar: "Different1!" → ❌ "Las contraseñas no coinciden"
@@ -184,6 +206,7 @@ Verificar que:
 ### Paso 3: Dirección
 
 #### TC-016: Dirección Completa
+
 **Objetivo**: Verificar campo requerido
 
 1. Dejar vacío → ❌ "La dirección es requerida"
@@ -192,6 +215,7 @@ Verificar que:
 **Resultado Esperado**: Campo requerido
 
 #### TC-017: Código Postal
+
 **Objetivo**: Verificar formato
 
 1. Ingresar "ABC" → ❌ "El código postal no es válido"
@@ -200,6 +224,7 @@ Verificar que:
 **Resultado Esperado**: Formato válido de código postal
 
 #### TC-018: Términos y Condiciones
+
 **Objetivo**: Verificar checkbox requerido
 
 1. No marcar checkbox, click "Enviar" → ❌ "Debes aceptar los términos"
@@ -211,6 +236,7 @@ Verificar que:
 ### Navegación General
 
 #### TC-019: Navegación hacia Atrás
+
 **Objetivo**: Verificar botón "Anterior"
 
 1. Desde Paso 2, click "Anterior" → Vuelve a Paso 1
@@ -220,6 +246,7 @@ Verificar que:
 **Resultado Esperado**: Navegación libre hacia atrás, datos persistentes
 
 #### TC-020: Barra de Progreso
+
 **Objetivo**: Verificar navegación desde barra
 
 1. En Paso 1, click en Paso 2/3 → No navega (no completado)
@@ -229,6 +256,7 @@ Verificar que:
 **Resultado Esperado**: Solo navega a pasos completados
 
 #### TC-021: Reseteo Completo
+
 **Objetivo**: Verificar "Nuevo Registro"
 
 1. Completar formulario
@@ -242,6 +270,7 @@ Verificar que:
 ### Responsive Design
 
 #### TC-022: Vista Mobile (< 640px)
+
 **Objetivo**: Verificar adaptación móvil
 
 1. Cambiar viewport a mobile
@@ -253,6 +282,7 @@ Verificar que:
 **Resultado Esperado**: Diseño optimizado para mobile
 
 #### TC-023: Vista Tablet (640px - 768px)
+
 **Objetivo**: Verificar adaptación tablet
 
 1. Cambiar viewport a tablet
@@ -262,6 +292,7 @@ Verificar que:
 **Resultado Esperado**: Layout intermedio
 
 #### TC-024: Vista Desktop (> 768px)
+
 **Objetivo**: Verificar adaptación desktop
 
 1. Cambiar viewport a desktop
