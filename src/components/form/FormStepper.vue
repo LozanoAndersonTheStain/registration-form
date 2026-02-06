@@ -134,7 +134,7 @@ const handleAddressDataUpdate = (data: typeof formData.address) => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
       <!-- Header -->
       <div class="text-center mb-12">
@@ -145,7 +145,7 @@ const handleAddressDataUpdate = (data: typeof formData.address) => {
       <!-- Form Card -->
       <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
         <!-- Progress Bar -->
-        <div class="p-8 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="p-8 bg-linear-to-r from-blue-50 to-indigo-50">
           <FormProgress
             :current-step="currentStep"
             :total-steps="steps.length"

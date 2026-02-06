@@ -14,10 +14,6 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const emit = defineEmits<{
-  'go-to-step': [step: number];
-}>();
-
 const isStepCompleted = (stepId: number) => {
   return props.completedSteps.includes(stepId);
 };
@@ -51,7 +47,7 @@ const progressPercentage = computed(() => {
 
       <!-- Progress Line -->
       <div
-        class="absolute top-5 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-500 ease-out"
+        class="absolute top-5 left-0 h-1 bg-linear-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-500 ease-out"
         :style="{ width: `${progressPercentage}%` }"
       />
 
@@ -103,7 +99,7 @@ const progressPercentage = computed(() => {
           </div>
 
           <!-- Step Info -->
-          <div class="mt-3 text-center max-w-[120px]">
+          <div class="mt-3 text-center max-w-30">
             <p
               class="text-xs font-semibold transition-colors duration-300"
               :class="{

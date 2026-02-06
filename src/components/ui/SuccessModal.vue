@@ -88,7 +88,7 @@ const formatDate = (date: string) => {
   // Parsear la fecha en formato YYYY-MM-DD para evitar problemas de zona horaria
   const [year, month, day] = date.split('-').map(Number);
   const dateObj = new Date(year, month - 1, day);
-  
+
   return dateObj.toLocaleDateString('es-ES', {
     day: '2-digit',
     month: 'long',
@@ -126,7 +126,7 @@ const formatDate = (date: string) => {
           class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         >
           <!-- Success Animation -->
-          <div class="relative bg-gradient-to-br from-green-50 to-emerald-50 p-8 text-center">
+          <div class="relative bg-linear-to-br from-green-50 to-emerald-50 p-8 text-center">
             <!-- Confetti Animation -->
             <div class="absolute inset-0 overflow-hidden pointer-events-none">
               <div class="confetti-piece" style="left: 10%; animation-delay: 0s" />
@@ -267,7 +267,7 @@ const formatDate = (date: string) => {
             <div class="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
               <div class="flex gap-3">
                 <svg
-                  class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"
+                  class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >

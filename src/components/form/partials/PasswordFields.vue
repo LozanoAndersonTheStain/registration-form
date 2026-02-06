@@ -9,12 +9,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-
-const emit = defineEmits<{
-  'update:password': [value: string]
-  'update:confirmPassword': [value: string]
-}>()
-
+  
 const showPassword = ref(false)
 const showConfirmPassword = ref(false)
 
@@ -140,7 +135,7 @@ const passwordRequirements = computed(() => [
           class="flex items-center gap-2 text-xs transition-colors"
           :class="req.met ? 'text-green-600' : 'text-gray-500'"
         >
-          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path
               v-if="req.met"
               fill-rule="evenodd"

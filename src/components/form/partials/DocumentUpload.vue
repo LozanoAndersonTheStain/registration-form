@@ -135,7 +135,7 @@ const removeFile = () => {
       <div v-else class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <!-- File Icon -->
-          <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+          <div class="shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
             <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fill-rule="evenodd"
@@ -159,7 +159,7 @@ const removeFile = () => {
         <!-- Remove Button -->
         <button
           type="button"
-          class="flex-shrink-0 ml-4 p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+          class="shrink-0 ml-4 p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
           @click.stop="removeFile"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">

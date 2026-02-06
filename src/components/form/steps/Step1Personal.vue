@@ -216,7 +216,7 @@ const maxDate = computed(() => {
     <!-- Upload Documents -->
     <div class="space-y-6 p-6 bg-gray-50 rounded-lg border border-gray-200">
       <div class="flex items-start gap-3">
-        <div class="flex-shrink-0">
+        <div class="shrink-0">
           <svg class="w-5 h-5 text-blue-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
           </svg>
@@ -253,7 +253,7 @@ const maxDate = computed(() => {
 
       <!-- File Requirements -->
       <div class="flex items-start gap-2 text-xs text-gray-600">
-        <svg class="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <svg class="w-4 h-4 text-gray-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
         </svg>
         <ul class="space-y-1">
