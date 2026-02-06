@@ -17,8 +17,9 @@ export const useCountries = () => {
 
     try {
       countries.value = await countriesService.getCountriesByRegion('americas')
-
-      await loadCountries()
+      
+      // Cargar el fallback de ciudades
+      countriesWithCities.value = getCitiesFallback()
     } catch (err) {
       error.value = 'Error al cargar los países'
       console.error(err)
@@ -44,21 +45,22 @@ export const useCountries = () => {
     }
   }
 
-
+  const loadCities = async (countryCode: string) => {
+    isLoadingCities.value = true
+    
+    try {
+      cities.value = getCities(countryCode)
+    } catch (err) {
+      console.error('Error loading cities:', err)
+      cities.value = []
+    } finally {
+      isLoadingCities.value = false
+    }
+  }
 
   const getCities = (countryCode: string): string[] => {
-    const country = countries.value.find(c => c.code === countryCode)
-
-    if (!country) return []
-
     // Buscar ciudades en el diccionario cargado
-    const cityList = countriesWithCities.value[country.name] || []
-
-    // Si no hay ciudades, usa el fallback
-    if (cityList.length === 0) {
-      return getCitiesFallback()[countryCode] || []
-    }
-
+    const cityList = countriesWithCities.value[countryCode] || []
     return cityList
   }
 
@@ -82,10 +84,11 @@ export const useCountries = () => {
     countries,
     cities,
     countriesWithCities,
-    isLoading,
+    loading: isLoading,
     isLoadingCities,
     error,
     loadCountries,
+    loadCities,
     getCities,
   }
 }
