@@ -27,6 +27,7 @@ export { validateAge } from './validators/validateAge.validators.ts'
 // Documents
 export { validateDocument } from './validators/validateDocument.validator.ts'
 export { validateDocumentNumber } from './validators/validateDocumentNumber.validator.ts'
+export { validateDocuments } from './validators/validateDocuments.validator.ts'
 
 // Email
 export { validateEmail } from './validators/validateEmail.validator.ts'
