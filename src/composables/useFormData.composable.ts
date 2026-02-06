@@ -4,9 +4,12 @@ import type { FormData } from '../types'
 const initialFormData: FormData = {
   personal: {
     firstName: '',
+    middleName: '',
     lastName: '',
     birthDate: '',
     gender: '',
+    country: '',
+    city: '',
     documentType: '',
     documentNumber: '',
     documentBack: null,
@@ -14,13 +17,13 @@ const initialFormData: FormData = {
   },
   contact: {
     email: '',
-    phone: '',
+    countryCode: '',
+    mobilePhone: '',
+    homePhone: '',
     password: '',
     confirmPassword: '',
   },
   address: {
-    country: '',
-    city: '',
     address: '',
     postalCode: '',
     termsAccepted: false,
