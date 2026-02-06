@@ -86,14 +86,17 @@ const handleNewRegistration = () => {
 
 const formatDate = (date: string) => {
   // Parsear la fecha en formato YYYY-MM-DD para evitar problemas de zona horaria
-  const [year, month, day] = date.split('-').map(Number);
-  const dateObj = new Date(year, month - 1, day);
+  const parts = date.split('-').map(Number)
+  const year = parts[0] || 0
+  const month = parts[1] || 1
+  const day = parts[2] || 1
+  const dateObj = new Date(year, month - 1, day)
 
   return dateObj.toLocaleDateString('es-ES', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
-  });
+  })
 }
 </script>
 
