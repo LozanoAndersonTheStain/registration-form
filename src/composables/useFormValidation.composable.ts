@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, reactive } from 'vue'
 import type { FormData, ValidationResult } from '@/types'
 import {
   validateAge,
@@ -14,143 +14,133 @@ import {
   validateTotalDocumentSize,
 } from '@/utils'
 
-export const useFormValidation = () => {
-  const errors = ref<Record<string, string>>({})
+export const useFormValidation = (formData: FormData) => {
+  const validations = reactive({
+    step1: {} as Record<string, string>,
+    step2: {} as Record<string, string>,
+    step3: {} as Record<string, string>
+  })
 
-  const hasErrors = computed(() => Object.keys(errors.value).length > 0)
-
-  const clearErrors = () => {
-    errors.value = {}
-  }
-
-  const clearError = (field: string) => {
-    delete errors.value[field]
-  }
-
-  const setError = (field: string, menssage: string) => {
-    errors.value[field] = menssage
-  }
-
-  const validateStep1 = (data: FormData['personal']): ValidationResult => {
+  const validateStep1 = (): boolean => {
     const stepErrors: Record<string, string> = {}
 
     // Name
-    const firstNameError = validateName(data.firstName, 'El nombre')
-    if (firstNameError) stepErrors.firsName = firstNameError
+    const firstNameError = validateName(formData.personal.firstName, 'El nombre')
+    if (firstNameError) stepErrors.firstName = firstNameError
+
+    // Middle Name (opcional, solo validar si tiene valor)
+    if (formData.personal.middleName) {
+      const middleNameError = validateName(formData.personal.middleName, 'El segundo nombre')
+      if (middleNameError) stepErrors.middleName = middleNameError
+    }
 
     // Last Name
-    const lastNameError = validateName(data.lastName, 'El apellido')
+    const lastNameError = validateName(formData.personal.lastName, 'El apellido')
     if (lastNameError) stepErrors.lastName = lastNameError
 
     // Birth Date
-    const ageError = validateAge(data.birthDate)
+    const ageError = validateAge(formData.personal.birthDate)
     if (ageError) stepErrors.birthDate = ageError
 
     // Gender
-    const generError = validateRequired(data.gender, 'El género')
-    if (generError) stepErrors.gender = generError
+    const genderError = validateRequired(formData.personal.gender, 'El género')
+    if (genderError) stepErrors.gender = genderError
+
+    // Country
+    const countryError = validateRequired(formData.personal.country, 'El país')
+    if (countryError) stepErrors.country = countryError
+
+    // City
+    const cityError = validateRequired(formData.personal.city, 'La ciudad')
+    if (cityError) stepErrors.city = cityError
 
     // Document Type
-    const docTypeError = validateRequired(data.documentType, 'El tipo de documento')
+    const docTypeError = validateRequired(formData.personal.documentType, 'El tipo de documento')
     if (docTypeError) stepErrors.documentType = docTypeError
 
     // Document Number
-    if (data.documentType) {
-      const docNumberError = validateDocumentNumber(data.documentType, data.documentNumber)
+    if (formData.personal.documentType) {
+      const docNumberError = validateDocumentNumber(formData.personal.documentType, formData.personal.documentNumber)
       if (docNumberError) stepErrors.documentNumber = docNumberError
     }
 
     // Front Document
-    const docFrontError = validateDocument(data.documentFront, 'Frente del documento')
+    const docFrontError = validateDocument(formData.personal.documentFront, 'Frente del documento')
     if (docFrontError) stepErrors.documentFront = docFrontError
 
     // Back Document
-    const docBackError = validateDocument(data.documentBack, 'Reverso del documento')
+    const docBackError = validateDocument(formData.personal.documentBack, 'Reverso del documento')
     if (docBackError) stepErrors.documentBack = docBackError
 
     // Total Document Size
-    if (data.documentFront && data.documentBack) {
-      const totalSizeError = validateTotalDocumentSize(data.documentFront, data.documentBack)
+    if (formData.personal.documentFront && formData.personal.documentBack) {
+      const totalSizeError = validateTotalDocumentSize(formData.personal.documentFront, formData.personal.documentBack)
       if (totalSizeError) {
         stepErrors.documentTotal = totalSizeError
       }
     }
 
-    errors.value = stepErrors
-
-    return {
-      isValid: Object.keys(stepErrors).length === 0,
-      errors: stepErrors,
-    }
+    validations.step1 = stepErrors
+    return Object.keys(stepErrors).length === 0
   }
 
-  const validateStep2 = (data: FormData['contact']): ValidationResult => {
+  const validateStep2 = (): boolean => {
     const stepErrors: Record<string, string> = {}
 
     // Email
-    const emailError = validateEmail(data.email)
+    const emailError = validateEmail(formData.contact.email)
     if (emailError) stepErrors.email = emailError
 
-    // Phone
-    const phoneError = validatePhone(data.phone)
-    if (phoneError) stepErrors.phone = phoneError
+    // Country Code
+    const countryCodeError = validateRequired(formData.contact.countryCode, 'El código de país')
+    if (countryCodeError) stepErrors.countryCode = countryCodeError
+
+    // Mobile Phone
+    const mobileError = validatePhone(formData.contact.mobilePhone)
+    if (mobileError) stepErrors.mobilePhone = mobileError
+
+    // Home Phone (opcional)
+    if (formData.contact.homePhone) {
+      const homeError = validatePhone(formData.contact.homePhone)
+      if (homeError) stepErrors.homePhone = homeError
+    }
 
     // Password
-    const passwordError = validatePassword(data.password)
+    const passwordError = validatePassword(formData.contact.password)
     if (passwordError) stepErrors.password = passwordError
 
     // Confirm Password
-    const confirmError = validatePasswordMatch(data.password, data.confirmPassword)
+    const confirmError = validatePasswordMatch(formData.contact.password, formData.contact.confirmPassword)
     if (confirmError) stepErrors.confirmPassword = confirmError
 
-    errors.value = stepErrors
-
-    return {
-      isValid: Object.keys(stepErrors).length === 0,
-      errors: stepErrors,
-    }
+    validations.step2 = stepErrors
+    return Object.keys(stepErrors).length === 0
   }
 
-  const validateStep3 = (data: FormData['address']): ValidationResult => {
+  const validateStep3 = (): boolean => {
     const stepErrors: Record<string, string> = {}
 
-    // Country
-    const countryError = validateRequired(data.country, 'El país')
-    if (countryError) stepErrors.country = countryError
-
-    // City
-    const cityError = validateRequired(data.city, 'La ciudad')
-    if (cityError) stepErrors.city = cityError
-
     // Address
-    const addressError = validateRequired(data.address, 'La dirección')
+    const addressError = validateRequired(formData.address.address, 'La dirección')
     if (addressError) stepErrors.address = addressError
 
     // Postal Code
-    const postalError = validatePostalCode(data.postalCode)
+    const postalError = validatePostalCode(formData.address.postalCode)
     if (postalError) stepErrors.postalCode = postalError
 
     // Terms and Conditions
-    if (!data.termsAccepted) {
+    if (!formData.address.termsAccepted) {
       stepErrors.termsAccepted = 'Debes aceptar los términos y condiciones'
     }
 
-    errors.value = stepErrors
-
-    return {
-      isValid: Object.keys(stepErrors).length === 0,
-      errors: stepErrors,
-    }
+    validations.step3 = stepErrors
+    return Object.keys(stepErrors).length === 0
   }
 
   return {
-    errors,
-    hasErrors,
-    clearErrors,
-    clearError,
-    setError,
+    validations,
     validateStep1,
     validateStep2,
-    validateStep3,
+    validateStep3
   }
 }
