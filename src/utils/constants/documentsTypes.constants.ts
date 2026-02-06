@@ -1,5 +1,4 @@
 export const DOCUMENT_TYPES = [
-  { value: '', label: 'Seleccionar...' },
   { value: 'cc', label: 'Cédula de Ciudadanía' },
   { value: 'ce', label: 'Cédula de Extranjería' },
   { value: 'pp', label: 'Pasaporte' },
