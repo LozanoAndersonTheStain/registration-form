@@ -1,33 +1,37 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from 'vue'
+import ValidationIcon from './ValidationIcon.vue'
 
 interface Option {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 
 interface Props {
-  modelValue: string;
-  label: string;
-  options: Option[];
-  placeholder?: string;
-  error?: string;
-  required?: boolean;
-  disabled?: boolean;
+  modelValue: string
+  label: string
+  options: Option[]
+  placeholder?: string
+  error?: string
+  required?: boolean
+  disabled?: boolean
+  isValid?: boolean
+  showValidation?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   placeholder: 'Seleccionar...',
   required: false,
-  disabled: false
-});
+  disabled: false,
+  showValidation: false,
+})
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string];
-  change: [value: string];
-}>();
+  'update:modelValue': [value: string]
+  change: [value: string]
+}>()
 
-const hasError = computed(() => !!props.error);
+const hasError = computed(() => !!props.error)
 
 const selectClasses = computed(() => [
   'w-full px-4 py-3 pr-10 rounded-lg border-2 transition-all duration-200',
@@ -35,18 +39,18 @@ const selectClasses = computed(() => [
   'focus:outline-none focus:ring-2 focus:ring-offset-2',
   hasError.value
     ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-    : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500/20',
-  props.disabled
-    ? 'bg-gray-100 cursor-not-allowed opacity-60'
-    : 'bg-white hover:border-gray-400'
-]);
+    : props.showValidation && props.isValid
+      ? 'border-green-500 focus:border-green-500 focus:ring-green-500/20'
+      : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500/20',
+  props.disabled ? 'bg-gray-100 cursor-not-allowed opacity-60' : 'bg-white hover:border-gray-400',
+])
 
 const handleChange = (event: Event) => {
-  const target = event.target as HTMLSelectElement;
-  const value = target.value;
-  emit('update:modelValue', value);
-  emit('change', value);
-};
+  const target = event.target as HTMLSelectElement
+  const value = target.value
+  emit('update:modelValue', value)
+  emit('change', value)
+}
 </script>
 
 <template>
@@ -70,17 +74,21 @@ const handleChange = (event: Event) => {
         @change="handleChange"
       >
         <option value="" disabled hidden>{{ placeholder }}</option>
-        <option
-          v-for="option in options"
-          :key="option.value"
-          :value="option.value"
-        >
+        <option v-for="option in options" :key="option.value" :value="option.value">
           {{ option.label }}
         </option>
       </select>
 
-      <!-- Dropdown Arrow -->
-      <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+      <!-- Dropdown Arrow & Validation Icon -->
+      <div
+        class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-2"
+      >
+        <!-- Validation Icon -->
+        <div v-if="showValidation && modelValue" class="pointer-events-auto">
+          <ValidationIcon :is-valid="isValid ?? false" :show="true" />
+        </div>
+
+        <!-- Dropdown Arrow -->
         <svg
           class="w-5 h-5 transition-colors"
           :class="hasError ? 'text-red-500' : 'text-gray-400'"
