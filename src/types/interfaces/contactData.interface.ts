@@ -1,6 +1,8 @@
 export interface ContactData {
   email: string
-  phone: string
+  countryCode: string
+  mobilePhone: string
+  homePhone: string
   password: string
   confirmPassword: string
 }
