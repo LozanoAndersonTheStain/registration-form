@@ -330,10 +330,41 @@ El proyecto implementa un diseño **mobile-first** con los siguientes breakpoint
 
 ## 🧪 Testing
 
+El proyecto cuenta con una **suite completa de tests automáticos** con más de **350+ casos de prueba** que cubren:
+
+- ✅ **25+ archivos de tests unitarios** (Vitest + Vue Test Utils)
+- ✅ **Tests E2E completos** (Playwright)
+- ✅ **Validadores** (11 archivos)
+- ✅ **Helpers** (6 archivos)
+- ✅ **Composables** (3 archivos)
+- ✅ **Componentes UI** (3 archivos)
+- ✅ **Servicios** (1 archivo)
+
+### 📚 Documentación de Testing
+
+- **[TESTING-GUIDE.md](TESTING-GUIDE.md)** - Guía completa de testing automático
+  - Estructura de tests
+  - Comandos y configuración
+  - Mejores prácticas implementadas
+  - Troubleshooting de errores comunes
+- **[TESTING.md](TESTING.md)** - Casos de prueba manuales
+  - Validaciones por paso
+  - Casos de uso detallados
+
 ### Tests Unitarios (Vitest)
 
 ```bash
+# Ejecutar todos los tests
 npm run test:unit
+
+# Modo watch (desarrollo)
+npm run test:unit -- --watch
+
+# Ver coverage
+npm run test:unit -- --coverage
+
+# UI interactiva
+npm run test:unit -- --ui
 ```
 
 ### Tests E2E (Playwright)
@@ -345,7 +376,7 @@ npx playwright install
 # Ejecutar tests
 npm run test:e2e
 
-# Modo debug
+# Modo debug con Playwright Inspector
 npm run test:e2e -- --debug
 
 # Solo Chrome
