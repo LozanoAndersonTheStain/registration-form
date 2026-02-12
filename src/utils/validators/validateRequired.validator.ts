@@ -1,5 +1,10 @@
 export const validateRequired = (value: unknown, fieldName: string): string | null => {
-  if (!value || (typeof value === 'string' && !value.trim())) return `${fieldName} es requerido`;
+  // null y undefined son inválidos
+  if (value === null || value === undefined) return `${fieldName} es requerido`
 
-  return null;
-};
+  // Strings vacíos o solo espacios son inválidos
+  if (typeof value === 'string' && !value.trim()) return `${fieldName} es requerido`
+
+  // 0 y false son valores válidos
+  return null
+}
